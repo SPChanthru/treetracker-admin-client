@@ -39,6 +39,7 @@ import { SpeciesContext } from '../context/SpeciesContext';
 import { TagsContext } from '../context/TagsContext';
 import { CaptureDetailProvider } from '../context/CaptureDetailContext';
 import CaptureDetailTooltip from './CaptureDetailTooltip';
+import { getWebmapUrl } from './common/LinkToWebmap';
 
 const log = require('loglevel').getLogger('../components/Verify');
 
@@ -238,7 +239,7 @@ const Verify = (props) => {
     e.stopPropagation();
     e.preventDefault();
     log.debug('click on capture pin:%d', captureId);
-    const url = `${process.env.REACT_APP_WEBMAP_DOMAIN}/?treeid=${captureId}`;
+    const url = getWebmapUrl('tree', captureId);
     window.open(url, '_blank').opener = null;
   }
 
@@ -246,7 +247,7 @@ const Verify = (props) => {
     e.stopPropagation();
     e.preventDefault();
     log.debug('click on grower:%d', growerId);
-    const url = `${process.env.REACT_APP_WEBMAP_DOMAIN}/?userid=${growerId}`;
+    const url = getWebmapUrl('user', growerId);
     window.open(url, '_blank').opener = null;
   }
 
@@ -480,7 +481,7 @@ const Verify = (props) => {
                     </IconButton>
                     <IconButton
                       variant="link"
-                      href={`${process.env.REACT_APP_WEBMAP_DOMAIN}/?treeid=${capture.id}`}
+                      href={getWebmapUrl('tree', capture.id)}
                       target="_blank"
                       onClick={(e) => handleCapturePinClick(e, capture.id)}
                       aria-label={`Capture location`}
@@ -490,7 +491,7 @@ const Verify = (props) => {
                     </IconButton>
                     <IconButton
                       variant="link"
-                      href={`${process.env.REACT_APP_WEBMAP_DOMAIN}/?userid=${capture.planterId}`}
+                      href={getWebmapUrl('user', capture.planterId)}
                       target="_blank"
                       onClick={(e) =>
                         handleGrowerMapClick(e, capture.planterId)

@@ -9,6 +9,15 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
+const WEBMAP_PATHS = {
+  tree: 'trees',
+  user: 'planters',
+};
+
+export function getWebmapUrl(type, value) {
+  return `${process.env.REACT_APP_WEBMAP_DOMAIN}/${WEBMAP_PATHS[type]}/${value}`;
+}
+
 export default function LinkToWebmap(props) {
   const { value, type } = props;
   const classes = useStyles();
@@ -16,7 +25,7 @@ export default function LinkToWebmap(props) {
   return (
     <Link
       onClick={(e) => e.stopPropagation()}
-      href={`${process.env.REACT_APP_WEBMAP_DOMAIN}/?${type}id=${value}`}
+      href={getWebmapUrl(type, value)}
       underline="always"
       target="_blank"
     >
